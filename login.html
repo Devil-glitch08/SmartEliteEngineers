@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Shetkari</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <style>
+        .auth-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('assets/hero_bg.png') no-repeat center center/cover;
+            position: relative;
+            padding: 20px;
+        }
+
+        .auth-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.85), rgba(0, 0, 0, 0.6));
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: white;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .auth-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 15px 12px 45px;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-auth {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .auth-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .auth-footer a {
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        #register-fields {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div
+        style="position: absolute; top: 20px; right: 20px; z-index: 100; display: flex; gap: 15px; align-items: center;">
+        <select id="lang-select" class="lang-select"
+            style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: white;">
+            <option value="en">EN</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+        <button id="theme-toggle-btn" class="theme-toggle" style="color: white;">
+            <i class="ri-sun-fill"></i>
+        </button>
+    </div>
+
+    <section class="auth-section">
+        <div class="auth-overlay"></div>
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">
+                    <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M 50 20 C 85 20 85 55 85 55 C 85 55 85 85 50 85 C 15 85 15 50 15 50 C 15 50 15 20 50 20 Z"
+                            fill="#4CAF50" />
+                        <path d="M 50 80 L 50 40 L 65 25" fill="none" stroke="#FFFFFF" stroke-width="3"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span class="auth-title">Smart Shetkari</span>
+                </a>
+                <p id="auth-subtitle" data-i18n="login-subtitle">Welcome back! Please login to continue.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login" onclick="toggleAuth('login')" data-i18n="tab-login">Login
+                </div>
+                <div class="auth-tab" id="tab-register" onclick="toggleAuth('register')" data-i18n="tab-register">
+                    Register</div>
+            </div>
+
+            <form id="auth-form">
+                <div class="form-group">
+                    <label data-i18n="label-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="ri-mail-line"></i>
+                        <input type="email" class="auth-input" placeholder="example@email.com" required>
+                    </div>
+                </div>
+
+                <div id="register-fields">
+                    <div class="form-group">
+                        <label data-i18n="label-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-line"></i>
+                            <input type="text" class="auth-input" placeholder="Your Name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="label-location">Location (District/Village)</label>
+                        <div class="input-wrapper">
+                            <i class="ri-map-pin-line"></i>
+                            <input type="text" class="auth-input" placeholder="District, State">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="label-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="ri-lock-line"></i>
+                        <input type="password" class="auth-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-auth" id="auth-btn"
+                    data-i18n="btn-login-action">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p id="footer-text" data-i18n="footer-no-account">Don't have an account? <a href="#"
+                        onclick="toggleAuth('register')">Register Now</a></p>
+                <div style="margin-top: 20px;">
+                    <a href="index.html" style="font-size: 0.8rem; opacity: 0.8;"><i class="ri-arrow-left-line"></i>
+                        Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleAuth(mode) {
+            const loginTab = document.getElementById('tab-login');
+            const registerTab = document.getElementById('tab-register');
+            const registerFields = document.getElementById('register-fields');
+            const authBtn = document.getElementById('auth-btn');
+            const authSubtitle = document.getElementById('auth-subtitle');
+            const footerText = document.getElementById('footer-text');
+
+            if (mode === 'register') {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                registerFields.style.display = 'block';
+                authBtn.innerText = 'Register Account';
+                authSubtitle.innerText = 'Join our community of smart farmers today.';
+                footerText.innerHTML = 'Already have an account? <a href="#" onclick="toggleAuth(\'login\')">Login here</a>';
+            } else {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                registerFields.style.display = 'none';
+                authBtn.innerText = 'Login';
+                authSubtitle.innerText = 'Welcome back! Please login to continue.';
+                footerText.innerHTML = 'Don\'t have an account? <a href="#" onclick="toggleAuth(\'register\')">Register Now</a>';
+            }
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('auth-btn');
+            btn.innerHTML = '<i class="ri-loader-4-line ri-spin"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("This is a demo! Login functionality will be implemented with a real backend soon.");
+                btn.innerHTML = 'Success!';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>
